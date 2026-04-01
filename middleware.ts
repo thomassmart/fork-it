@@ -26,7 +26,7 @@ export async function middleware(request: NextRequest) {
 
   const { data: { user } } = await supabase.auth.getUser()
   const path = request.nextUrl.pathname
-  const isPublic = PUBLIC_PATHS.some(p => path.startsWith(p))
+  const isPublic = PUBLIC_PATHS.some(p => path === p || path.startsWith(p + '/'))
 
   if (!user && !isPublic) {
     return NextResponse.redirect(new URL('/auth/sign-in', request.url))
