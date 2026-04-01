@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Fraunces, Epilogue, Geist } from 'next/font/google'
+import { Fraunces, Epilogue } from 'next/font/google'
 import './globals.css'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
@@ -14,7 +14,10 @@ const fraunces = Fraunces({
   display: 'swap',
 })
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'})
+const epilogue = Epilogue({
+  subsets: ['latin'],
+  variable: '--font-sans',
+})
 
 export const metadata: Metadata = {
   title: { default: 'Fork It', template: '%s · Fork It' },
@@ -30,7 +33,7 @@ export default async function RootLayout({
   const { data: { user } } = await supabase.auth.getUser()
 
   return (
-    <html lang="en" className={cn(fraunces.variable, "font-sans", geist.variable)}>
+    <html lang="en" className={cn(fraunces.variable, "font-sans", epilogue.variable)}>
       <body>
         {user && <AppNav />}
         <main className={user ? 'pt-14' : ''}>
