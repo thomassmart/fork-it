@@ -7,7 +7,7 @@ type Props = {
 }
 
 export function RecipeCard({ recipe, featured = false }: Props) {
-  const totalMins = recipe.prep_mins + recipe.cook_mins
+  const totalMins = (recipe.prep_mins ?? 0) + (recipe.cook_mins ?? 0)
 
   return (
     <Link href={`/recipes/${recipe.id}`} className="recipe-card animate-fade-up">

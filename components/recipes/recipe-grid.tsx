@@ -1,5 +1,5 @@
 'use client'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { RecipeCard } from './recipe-card'
 import type { Recipe } from '@/lib/types'
 
@@ -7,16 +7,20 @@ export function RecipeGrid() {
   const [recipes, setRecipes] = useState<Recipe[]>([])
   const [search, setSearch] = useState('')
   const [loading, setLoading] = useState(true)
+  const [focused, setFocused] = useState(false)
+  const controllerRef = useRef<AbortController | null>(null)
 
   useEffect(() => {
+    controllerRef.current?.abort()
     const controller = new AbortController()
+    controllerRef.current = controller
     setLoading(true)
     const params = new URLSearchParams()
     if (search) params.set('search', search)
     fetch(`/api/recipes?${params}`, { signal: controller.signal })
       .then(r => r.json())
       .then(({ recipes }) => { setRecipes(recipes ?? []); setLoading(false) })
-      .catch(() => {})
+      .catch(err => { if (err.name !== 'AbortError') console.error('Failed to fetch recipes:', err) })
     return () => controller.abort()
   }, [search])
 
@@ -38,7 +42,7 @@ export function RecipeGrid() {
           style={{
             width: '100%',
             background: 'var(--surface)',
-            border: '1px solid var(--border)',
+            border: `1px solid ${focused ? 'var(--accent)' : 'var(--border)'}`,
             borderRadius: 'var(--radius)',
             color: 'var(--text)',
             fontFamily: 'var(--font-sans)',
@@ -47,8 +51,8 @@ export function RecipeGrid() {
             outline: 'none',
             transition: 'border-color 0.15s',
           }}
-          onFocus={e => (e.target.style.borderColor = 'var(--accent)')}
-          onBlur={e => (e.target.style.borderColor = 'var(--border)')}
+          onFocus={() => setFocused(true)}
+          onBlur={() => setFocused(false)}
         />
       </div>
 
