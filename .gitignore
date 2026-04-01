@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env*.local
+
+# Next.js
+.next/
+out/
+
+# Vercel
+.vercel/
+
+# Superpowers
+.superpowers/
+
+# Worktrees
+.worktrees/
