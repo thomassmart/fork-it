@@ -3,7 +3,6 @@ import { useState } from 'react'
 
 type Props = {
   initialName: string
-  householdId: string
 }
 
 export function HouseholdNameEditor({ initialName }: Props) {

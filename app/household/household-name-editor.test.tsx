@@ -3,18 +3,18 @@ import { HouseholdNameEditor } from './household-name-editor'
 
 describe('HouseholdNameEditor', () => {
   it('displays household name in view mode', () => {
-    render(<HouseholdNameEditor initialName="Smith Family" householdId="abc" />)
+    render(<HouseholdNameEditor initialName="Smith Family"  />)
     expect(screen.getByText('Smith Family')).toBeInTheDocument()
   })
 
   it('switches to edit mode when clicked', () => {
-    render(<HouseholdNameEditor initialName="Smith Family" householdId="abc" />)
+    render(<HouseholdNameEditor initialName="Smith Family"  />)
     fireEvent.click(screen.getByRole('button'))
     expect(screen.getByRole('textbox')).toHaveValue('Smith Family')
   })
 
   it('cancels edit and restores original name', () => {
-    render(<HouseholdNameEditor initialName="Smith Family" householdId="abc" />)
+    render(<HouseholdNameEditor initialName="Smith Family"  />)
     fireEvent.click(screen.getByRole('button'))
     fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Jones' } })
     fireEvent.click(screen.getByText('Cancel'))
@@ -24,7 +24,7 @@ describe('HouseholdNameEditor', () => {
 
   it('calls PATCH /api/households on save and updates displayed name', async () => {
     global.fetch = vi.fn().mockResolvedValue({ ok: true })
-    render(<HouseholdNameEditor initialName="Smith Family" householdId="abc" />)
+    render(<HouseholdNameEditor initialName="Smith Family"  />)
     fireEvent.click(screen.getByRole('button'))
     fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Jones Family' } })
     fireEvent.click(screen.getByText('Save'))
@@ -33,6 +33,7 @@ describe('HouseholdNameEditor', () => {
         '/api/households',
         expect.objectContaining({
           method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ name: 'Jones Family' }),
         })
       )
