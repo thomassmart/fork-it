@@ -46,7 +46,7 @@ export default function OnboardingPage() {
               }} />
           </div>
           {error && <p style={{ fontSize: '0.8rem', color: '#e05a5a', fontFamily: 'var(--font-sans)' }}>{error}</p>}
-          <button type="submit" className="btn-primary">Let's cook</button>
+          <button type="submit" className="btn-primary">Let&apos;s cook</button>
         </form>
       </div>
     </div>
