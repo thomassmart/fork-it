@@ -1,4 +1,4 @@
-import { createClient } from '@/lib/supabase/server'
+import { createClient, createServiceClient } from '@/lib/supabase/server'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import type { Recipe } from '@/lib/types'
@@ -10,8 +10,20 @@ export default async function RecipeDetailPage({
 }) {
   const { id } = await params
   const supabase = await createClient()
-  const { data, error } = await supabase
-    .from('recipes').select('*, ingredients(*), steps(*)').eq('id', id).single()
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) notFound()
+
+  const service = createServiceClient()
+  const { data: userData } = await service
+    .from('users').select('household_id').eq('id', user.id).single()
+  if (!userData?.household_id) notFound()
+
+  const { data, error } = await service
+    .from('recipes')
+    .select('*, ingredients(*), steps(*)')
+    .eq('id', id)
+    .eq('household_id', userData.household_id)
+    .single()
 
   if (error || !data) notFound()
   const recipe: Recipe = data

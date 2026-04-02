@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { createClient } from '@/lib/supabase/server'
+import { createClient, createServiceClient } from '@/lib/supabase/server'
 
 // Only runs in development
 export async function POST() {
@@ -11,7 +11,9 @@ export async function POST() {
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) return NextResponse.json({ error: 'Sign in first' }, { status: 401 })
 
-  const { data: userData } = await supabase
+  // Use service client to bypass circular RLS on users table
+  const service = createServiceClient()
+  const { data: userData } = await service
     .from('users').select('household_id').eq('id', user.id).single()
   if (!userData?.household_id) {
     return NextResponse.json({ error: 'Complete onboarding first' }, { status: 400 })
@@ -137,21 +139,23 @@ export async function POST() {
     },
   ]
 
+  let seeded = 0
   for (const seed of seedRecipes) {
     const { ingredients, steps, ...fields } = seed
-    const { data: recipe, error } = await supabase
+    const { data: recipe, error } = await service
       .from('recipes')
       .insert({ ...fields, household_id: hid })
       .select().single()
     if (error || !recipe) continue
 
-    await supabase.from('ingredients').insert(
+    await service.from('ingredients').insert(
       ingredients.map(i => ({ ...i, recipe_id: recipe.id }))
     )
-    await supabase.from('steps').insert(
+    await service.from('steps').insert(
       steps.map(s => ({ ...s, recipe_id: recipe.id }))
     )
+    seeded++
   }
 
-  return NextResponse.json({ seeded: seedRecipes.length })
+  return NextResponse.json({ seeded })
 }
