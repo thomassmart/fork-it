@@ -15,6 +15,7 @@ const playfairDisplay = Playfair_Display({
 
 const inter = Inter({
   subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
   variable: '--font-sans',
   display: 'swap',
 })
@@ -70,7 +71,7 @@ function AppNav() {
         style={{
           fontFamily: 'var(--font-display)',
           fontStyle: 'italic',
-          fontWeight: 300,
+          fontWeight: 400,
           fontSize: '1.35rem',
           letterSpacing: '-0.02em',
           color: 'var(--text)',
