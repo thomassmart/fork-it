@@ -2,6 +2,7 @@
 export type Household = {
   id: string
   name: string
+  invite_code: string
 }
 
 export type Ingredient = {
