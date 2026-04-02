@@ -1,22 +1,23 @@
 import type { Metadata } from 'next'
-import { Fraunces, Epilogue } from 'next/font/google'
+import { Playfair_Display, Inter } from 'next/font/google'
 import './globals.css'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import { cn } from "@/lib/utils";
 
-const fraunces = Fraunces({
+const playfairDisplay = Playfair_Display({
   subsets: ['latin'],
-  axes: ['opsz'],
-  weight: ['300', '400', '500', '600'],
+  weight: ['400', '600', '700'],
   style: ['normal', 'italic'],
   variable: '--font-display',
   display: 'swap',
 })
 
-const epilogue = Epilogue({
+const inter = Inter({
   subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
   variable: '--font-sans',
+  display: 'swap',
 })
 
 export const metadata: Metadata = {
@@ -33,7 +34,7 @@ export default async function RootLayout({
   const { data: { user } } = await supabase.auth.getUser()
 
   return (
-    <html lang="en" className={cn(fraunces.variable, "font-sans", epilogue.variable)}>
+    <html lang="en" className={cn(playfairDisplay.variable, inter.variable, "font-sans")}>
       <body>
         {user && <AppNav />}
         <main className={user ? 'pt-14' : ''}>
@@ -58,7 +59,7 @@ function AppNav() {
         alignItems: 'center',
         justifyContent: 'space-between',
         padding: '0 1.5rem',
-        background: 'rgba(14, 13, 12, 0.88)',
+        background: 'rgba(250, 247, 244, 0.92)',
         backdropFilter: 'blur(12px)',
         WebkitBackdropFilter: 'blur(12px)',
         borderBottom: '1px solid var(--border)',
@@ -70,7 +71,7 @@ function AppNav() {
         style={{
           fontFamily: 'var(--font-display)',
           fontStyle: 'italic',
-          fontWeight: 300,
+          fontWeight: 400,
           fontSize: '1.35rem',
           letterSpacing: '-0.02em',
           color: 'var(--text)',

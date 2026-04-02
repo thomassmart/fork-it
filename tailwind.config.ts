@@ -1,7 +1,6 @@
 import type { Config } from 'tailwindcss'
 
 const config: Config = {
-  darkMode: 'class',
   content: [
     './pages/**/*.{js,ts,jsx,tsx,mdx}',
     './components/**/*.{js,ts,jsx,tsx,mdx}',
@@ -14,15 +13,16 @@ const config: Config = {
         sans:    ['var(--font-sans)', 'system-ui', 'sans-serif'],
       },
       colors: {
-        bg:             'var(--bg)',
-        surface:        'var(--surface)',
-        'surface-hover':'var(--surface-hover)',
-        accent:         'var(--accent)',
-        'accent-light': 'var(--accent-light)',
-        border:         'var(--border)',
-        text:           'var(--text)',
-        'text-muted':   'var(--text-muted)',
-        'text-faint':   'var(--text-faint)',
+        bg:              'var(--bg)',
+        surface:         'var(--surface)',
+        'surface-hover': 'var(--surface-hover)',
+        'surface-raised':'var(--surface-raised)',
+        accent:          'var(--accent)',
+        'accent-light':  'var(--accent-light)',
+        border:          'var(--border)',
+        text:            'var(--text)',
+        'text-muted':    'var(--text-muted)',
+        'text-faint':    'var(--text-faint)',
       },
       borderRadius: {
         DEFAULT: 'var(--radius)',
