@@ -88,6 +88,7 @@ function AppNav() {
         <Link href="/import" className="nav-link">Import</Link>
         <Link href="/plan" className="nav-link">Plan</Link>
         <Link href="/shopping" className="nav-link">Shopping</Link>
+        <Link href="/household" className="nav-link">Household</Link>
       </nav>
     </header>
   )
