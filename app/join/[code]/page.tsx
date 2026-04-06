@@ -46,10 +46,20 @@ export default async function JoinPage({
   }
 
   // Assign user to household
-  await service
+  const { error: joinError } = await service
     .from('users')
     .update({ household_id: household.id })
     .eq('id', user.id)
+
+  if (joinError) {
+    return (
+      <MessagePage
+        label="Something went wrong"
+        message="We couldn't add you to the household. Please try again."
+        action={<Link href="/" className="btn-ghost" style={{ textDecoration: 'none' }}>Go home</Link>}
+      />
+    )
+  }
 
   redirect('/')
 }

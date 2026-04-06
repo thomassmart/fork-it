@@ -19,7 +19,8 @@ function SignInForm() {
     setError('')
     const { error } = await supabase.auth.signInWithPassword({ email, password })
     if (error) { setError(error.message); setLoading(false); return }
-    const next = searchParams.get('next') ?? '/'
+    const raw = searchParams.get('next') ?? '/'
+    const next = raw.startsWith('/') && !raw.startsWith('//') ? raw : '/'
     router.push(next)
     router.refresh()
   }
