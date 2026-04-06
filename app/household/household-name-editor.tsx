@@ -10,11 +10,13 @@ export function HouseholdNameEditor({ initialName }: Props) {
   const [editing, setEditing] = useState(false)
   const [draft, setDraft] = useState(initialName)
   const [saving, setSaving] = useState(false)
+  const [saveError, setSaveError] = useState('')
 
   async function handleSave() {
     const trimmed = draft.trim()
     if (!trimmed || trimmed === name) { setEditing(false); return }
     setSaving(true)
+    setSaveError('')
     const res = await fetch('/api/households', {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
@@ -23,6 +25,8 @@ export function HouseholdNameEditor({ initialName }: Props) {
     if (res.ok) {
       setName(trimmed)
       setEditing(false)
+    } else {
+      setSaveError('Failed to save. Please try again.')
     }
     setSaving(false)
   }
@@ -60,6 +64,11 @@ export function HouseholdNameEditor({ initialName }: Props) {
           style={{ fontSize: '0.72rem', padding: '6px 12px' }}>
           Cancel
         </button>
+        {saveError && (
+          <span style={{ fontFamily: 'var(--font-sans)', fontSize: '0.78rem', color: '#e05a5a' }}>
+            {saveError}
+          </span>
+        )}
       </div>
     )
   }
